@@ -1,0 +1,3 @@
+= Docker Asciidoctor PDF with Japanese
+
+Asciidoctor (AsciiDoc) と PlantUML を用いて日本語が表示可能な PDF を生成するため Docker コンテナです。
