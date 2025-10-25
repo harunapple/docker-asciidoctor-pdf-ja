@@ -1,3 +1,46 @@
 = Docker Asciidoctor PDF with Japanese
 
-Asciidoctor (AsciiDoc) と PlantUML を用いて日本語が表示可能な PDF を生成するため Docker コンテナです。
+Asciidoctor (AsciiDoc) と PlantUML を用いて日本語 (PlemolJP) が表示可能な PDF を生成するための Docker コンテナです。
+
+== Build
+
+[source,bash]
+----
+docker build -t docker-asciidoctor-pdf-ja .
+----
+
+== Usage
+
+=== Asciidoctor PDF
+
+[source,bash]
+----
+docker run --rm -v $(pwd):/app docker-asciidoctor-pdf-ja asciidoctor-pdf \
+  -a pdf-fontsdir=/usr/share/fonts/truetype/plemoljp \
+  document.adoc
+
+# 実行環境配下に設定ファイルがない場合
+docker run --rm -v $(pwd):/app \
+  -v /path/to/asciidoctor/themes:/opt/asciidoctor/themes:ro \
+  -v /path/to/plantuml/config:/opt/plantuml/config:ro \
+  docker-asciidoctor-pdf-ja asciidoctor-pdf \
+  -a pdf-fontsdir=/usr/share/fonts/truetype/plemoljp \
+  document.adoc
+----
+
+=== PlantUML
+
+[source,bash]
+----
+docker run --rm -v $(pwd):/app docker-asciidoctor-pdf-ja plantuml diagram.puml
+
+# 設定ファイルを指定
+docker run --rm -v $(pwd):/app docker-asciidoctor-pdf-ja plantuml -config config.puml diagram.puml
+----
+
+== License
+
+このプロジェクトで使用しているフォント:
+
+* https://github.com/yuru7/PlemolJP[PlemolJP] - SIL Open Font License 1.1 (OFL-1.1)
+** ライセンス全文: link:LICENSES/OFL-1.1.txt[LICENSES/OFL-1.1.txt]
